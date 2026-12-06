@@ -269,12 +269,15 @@ export default function CompatibilitySection() {
   const [showGrid, setShowGrid] = useState(false);
 
   useEffect(() => {
+    // Shuffle only after mount: a random order during render would differ
+    // between the server and client and cause a hydration mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setShuffledAgents(shuffleAgents(agents));
   }, []);
 
   useEffect(() => {
+    // The marquee is not rendered in grid mode, so there is nothing to observe.
     if (showGrid) {
-      setIsInView(false);
       return;
     }
 
