@@ -20,7 +20,7 @@ no Turborepo and no test suite yet.
 
 ## Testing instructions
 - There is no `test` script yet. Verify every change with:
-  - `pnpm lint` (ESLint via `next lint`)
+  - `pnpm lint` (ESLint 9 flat config in `eslint.config.mjs`; `next lint` was removed in Next.js 16)
   - `pnpm exec tsc --noEmit` (type-check)
 - Check UI changes in the running dev server in both light and dark mode and at mobile width.
 - `pages/index.tsx` fetches GitHub contributors in `getStaticProps`; keep it failing soft so the page
