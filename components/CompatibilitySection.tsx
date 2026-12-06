@@ -268,13 +268,17 @@ export default function CompatibilitySection() {
   const [shuffledAgents, setShuffledAgents] = useState<AgentEntry[]>(agents);
   const [showGrid, setShowGrid] = useState(false);
 
+  // Shuffle after mount, not during render: a random order computed on the
+  // server would not match the client and break hydration.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setShuffledAgents(shuffleAgents(agents));
   }, []);
 
   useEffect(() => {
+    // The marquee (the only consumer of isInView) is not rendered in grid mode;
+    // the observer below recomputes visibility when the marquee comes back.
     if (showGrid) {
-      setIsInView(false);
       return;
     }
 
