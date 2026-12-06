@@ -32,9 +32,14 @@ If you add or update dependencies remember to:
 | Command            | Purpose                                            |
 | ------------------ | -------------------------------------------------- |
 | `npm run dev`      | Start the Next.js dev server with HMR.             |
-| `npm run lint`     | Run ESLint checks.                                 |
+| `npm run lint`     | Run ESLint checks (`eslint .`, configured in `eslint.config.mjs`). |
+| `npx tsc --noEmit` | Type-check the project without emitting files.     |
 | `npm run test`     | Execute the test suite (if present).               |
 | `npm run build`    | **Production build – _do not run during agent sessions_** |
+
+Next.js 16 removed `next lint`, so linting runs the ESLint CLI directly with the
+flat config from `eslint-config-next`. With pnpm, use `pnpm lint` and
+`pnpm exec tsc --noEmit`.
 
 ---
 
